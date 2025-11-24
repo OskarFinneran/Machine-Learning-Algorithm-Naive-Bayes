@@ -1,0 +1,61 @@
+#This code imports the ML libraries
+import numpy as np
+import matplotlib.pyplot as plt
+import pandas as pd
+import sklearn
+
+dataset = pd.read_csv('/content/sample_data/Social_Network_Ads.csv')
+
+#This code displays the first five rows of the dataset
+dataset.head()
+
+#This code displays the last five rows of the dataset
+dataset.tail()
+
+#This code assigns the features to variable x and the response variable to y
+
+X = dataset.iloc[:,[1,2,3]].values
+Y = dataset.iloc[:,-1].values
+print(X)
+
+#This code transforms a string categorical variable to numeric variable.
+#The string categorical variable is gender
+
+from sklearn.preprocessing import LabelEncoder
+le = LabelEncoder()
+X[:,0] = le.fit_transform(X[:,0])
+
+#This code splits the dataset into traiing and testing sets
+from sklearn.model_selection import train_test_split
+X_train, X_test, Y_train, Y_test = train_test_split(X,Y,test_size=0.20,random_state=0)
+
+#This code rescales the features. Only the features and not the responses variable
+from sklearn.preprocessing import StandardScaler
+sc = StandardScaler()
+X_train = sc.fit_transform(X_train)
+X_test = sc.transform(X_test)
+
+#This code creates the ML model
+from sklearn.naive_bayes import GaussianNB
+classifier = GaussianNB()
+classifier.fit(X_train,Y_train)
+
+#This code uses the x test portion of the dataset to make predictions
+y_pred = classifier.predict(X_test)
+
+#This code prints the predictions that were made in the previous block of code
+y_pred
+
+#This code the actual values, so we can compare the predicted values values that were displayed in the previous code
+Y_test
+
+#This code prints the confusion matrix
+from sklearn.metrics import confusion_matrix, accuracy_score
+cm = confusion_matrix(Y_test,y_pred)
+cm
+
+#This code prints the accuracy score
+ac = accuracy_score(Y_test,y_pred)
+
+#This code prints the last line od code and displays it
+print(ac)
